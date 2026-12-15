@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6d4aff">
+  <meta name="description" content="A mobile-first study and habit challenge tracker: log your daily minutes, earn points, unlock rewards. Persian and English, works offline.">
+  <title>Discipline Challenge</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Set language + direction before first paint so Persian users never see a flash of LTR.
+    (function () {
+      var lang;
+      try {
+        var saved = JSON.parse(localStorage.getItem("discipline-tracker-v3"));
+        lang = saved && saved.lang;
+        if (!saved && localStorage.getItem("discipline-challenge-30-v2")) lang = "fa";
+      } catch (e) {}
+      if (lang !== "fa" && lang !== "en") lang = /^fa/i.test(navigator.language || "") ? "fa" : "en";
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === "fa" ? "rtl" : "ltr";
+      // If the module never starts (e.g. file:// double-click), show the explanation instead of a blank page.
+      setTimeout(function () {
+        if (!window.__ready) root.classList.add("ready", "boot-failed");
+      }, 2500);
+    })();
+  </script>
+</head>
+<body>
+  <div id="bootError" role="alert">
+    <p>The app could not start. Open it through a web server (see README), not by double-clicking the file.</p>
+    <p dir="rtl" lang="fa">برنامه اجرا نشد. آن را از طریق یک وب‌سرور باز کن (راهنمای README)، نه با دابل‌کلیک روی فایل.</p>
+  </div>
+  <noscript><p class="noscript">This app needs JavaScript. / این برنامه به جاوااسکریپت نیاز دارد.</p></noscript>
+
+  <main>
+    <!-- ============ Setup (first run / after reset) ============ -->
+    <section id="setup" hidden>
+      <header class="hero">
+        <div class="heroTop">
+          <div class="heroTitle">
+            <h1 data-i18n="setupTitle"></h1>
+            <p data-i18n="setupIntro"></p>
+          </div>
+          <div class="tools">
+            <button type="button" class="chipBtn lang langBtn" data-i18n-aria="langLabel"><span data-lang="fa">فا</span><span data-lang="en">EN</span></button>
+          </div>
+        </div>
+      </header>
+      <form class="card" id="setupForm" novalidate>
+        <label for="sTitle" data-i18n="fTitle"></label>
+        <input id="sTitle" maxlength="40" autocomplete="off">
+        <label for="sDays" data-i18n="fDays"></label>
+        <input id="sDays" inputmode="numeric" autocomplete="off" maxlength="3" value="30">
+        <div class="presets" id="presets"></div>
+        <label for="sStart" data-i18n="fStart"></label>
+        <input id="sStart" type="date">
+        <p class="error" id="sError" role="alert"></p>
+        <button class="big" data-i18n="startBtn"></button>
+      </form>
+    </section>
+
+    <!-- ============ Main app ============ -->
+    <div id="app" hidden>
+      <header class="hero">
+        <div class="heroTop">
+          <div class="heroTitle">
+            <h1 id="title" dir="auto"></h1>
+            <p id="subtitle"></p>
+          </div>
+          <div class="tools">
+            <button type="button" class="chipBtn lang langBtn" data-i18n-aria="langLabel"><span data-lang="fa">فا</span><span data-lang="en">EN</span></button>
+            <button type="button" class="chipBtn" id="settingsBtn" data-i18n-aria="settings">⚙️</button>
+          </div>
+        </div>
+        <div class="heroRow">
+          <div class="ring" id="ring"><div><b id="done"></b><small id="ofDays"></small></div></div>
+          <div class="chips">
+            <div><span data-i18n="hoursStudied"></span><b id="hours"></b></div>
+            <div><span data-i18n="points"></span><b id="pointsTop"></b></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="page on" id="p-cal">
+        <div class="card">
+          <h2 data-i18n="calendar"></h2>
+          <div class="cal" id="cal"></div>
+          <div class="legend">
+            <span><i data-l="1"></i><span data-i18n="lvl1"></span></span>
+            <span><i data-l="2"></i><span data-i18n="lvl2"></span></span>
+            <span><i data-l="3"></i><span data-i18n="lvl3"></span></span>
+            <span><i data-l="4"></i><span data-i18n="lvl4"></span></span>
+          </div>
+          <button class="big" id="todayBtn" data-i18n="logToday"></button>
+        </div>
+      </section>
+
+      <section class="page" id="p-log"><div id="log"></div></section>
+
+      <section class="page" id="p-gift">
+        <div class="wallet">
+          <div class="coin" aria-hidden="true">⭐</div>
+          <div><small data-i18n="spendable"></small><b id="balance"></b></div>
+        </div>
+        <details class="card guide">
+          <summary data-i18n="howPoints"></summary>
+          <div class="pts" id="pts"></div>
+          <p id="bonusLine"></p>
+        </details>
+        <div id="rewards"></div>
+        <form class="card" id="addForm">
+          <h2 data-i18n="newReward"></h2>
+          <input id="rName" maxlength="60" required data-i18n-ph="rewardNamePh" data-i18n-aria="rewardNameAria">
+          <div class="row nowrap">
+            <input id="rEmoji" maxlength="4" placeholder="🎁" class="emojiIn" data-i18n-aria="rewardEmojiAria">
+            <input id="rCost" inputmode="numeric" autocomplete="off" maxlength="3" required data-i18n-ph="rewardCostPh" data-i18n-aria="rewardCostAria">
+          </div>
+          <button class="big" data-i18n="addReward"></button>
+        </form>
+        <div class="card"><h2 data-i18n="claimed"></h2><div id="claims"></div></div>
+      </section>
+    </div>
+  </main>
+
+  <nav id="nav" hidden>
+    <button type="button" data-page="cal" class="on" data-i18n="navCal"></button>
+    <button type="button" data-page="log" data-i18n="navLog"></button>
+    <button type="button" data-page="gift" data-i18n="navGift"></button>
+  </nav>
+
+  <!-- ============ Day sheet ============ -->
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheetHead">
+      <h2 id="sheetTitle"></h2>
+      <button type="button" class="soft" id="closeBtn" data-i18n="close"></button>
+    </div>
+    <label data-i18n="howLong"></label>
+    <div class="times" id="times"></div>
+    <div class="step">
+      <button type="button" id="minus" data-i18n-aria="minusAria">−</button>
+      <div class="minBox">
+        <input id="minInput" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0" data-i18n-aria="minutesAria">
+        <small data-i18n="minutesWord"></small>
+      </div>
+      <button type="button" id="plus" data-i18n-aria="plusAria">+</button>
+    </div>
+    <div class="durRow"><i class="dotc" id="durDot"></i><span id="durText"></span></div>
+    <label data-i18n="whichSubjects"></label>
+    <div id="items"></div>
+    <datalist id="subjects"></datalist>
+    <button type="button" class="soft wide" id="addSubject" data-i18n="addSubject"></button>
+    <button type="button" class="big" id="saveBtn" data-i18n="save"></button>
+  </dialog>
+
+  <!-- ============ Settings ============ -->
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <div class="sheetHead">
+      <h2 id="settingsTitle" data-i18n="settingsTitle"></h2>
+      <button type="button" class="soft" id="settingsClose" data-i18n="close"></button>
+    </div>
+    <form id="settingsForm" novalidate>
+      <h3 data-i18n="challengeSection"></h3>
+      <label for="eTitle" data-i18n="fTitle"></label>
+      <input id="eTitle" maxlength="40" autocomplete="off">
+      <label for="eDays" data-i18n="fDays"></label>
+      <input id="eDays" inputmode="numeric" autocomplete="off" maxlength="3">
+      <label for="eStart" data-i18n="fStart"></label>
+      <input id="eStart" type="date">
+      <p class="error" id="eError" role="alert"></p>
+      <button class="big" data-i18n="saveChanges"></button>
+    </form>
+    <h3 data-i18n="dataSection"></h3>
+    <div class="row">
+      <button type="button" class="soft" id="backupBtn" data-i18n="backup"></button>
+      <button type="button" class="soft" id="restoreBtn" data-i18n="restore"></button>
+      <button type="button" class="soft" id="csvBtn" data-i18n="csv"></button>
+      <input id="fileInput" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p class="hint" data-i18n="dataHint"></p>
+    <button type="button" class="soft danger wide" id="resetBtn" data-i18n="newChallenge"></button>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
