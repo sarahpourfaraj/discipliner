@@ -35,14 +35,12 @@ function addRow(entry = { subject: "", note: "" }) {
   name.placeholder = t("subjectPh");
   name.setAttribute("list", "subjects");
   name.setAttribute("aria-label", t("subjectName"));
-  name.dir = "auto";
 
   note.rows = 2;
   note.maxLength = 1000;
   note.value = entry.note;
   note.placeholder = t("notePh");
   note.setAttribute("aria-label", t("subjectNote"));
-  note.dir = "auto";
 
   remove.type = "button";
   remove.setAttribute("aria-label", t("removeSubject"));
