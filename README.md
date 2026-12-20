@@ -2,7 +2,9 @@
 
 A mobile-first **study & habit challenge tracker**. Pick a name, a length and a start date, log how long you studied each day, watch the calendar fill with colour, earn points and spend them on rewards you choose yourself.
 
-**Persian + English** (right-to-left and left-to-right), installable as an app, works offline, and has **no backend, no tracking, no build step**: plain HTML, CSS and ES modules.
+### 👉 [Open the live app](https://sarahpourfaraj.github.io/discipliner/)
+
+Free, no account, no sign-up. **Persian + English**, works offline, installable on your phone.
 
 | Setup | Calendar | Log a day |
 |:--:|:--:|:--:|
@@ -12,16 +14,28 @@ A mobile-first **study & habit challenge tracker**. Pick a name, a length and a 
 |:--:|:--:|:--:|
 | <img src="docs/calendar-fa.jpg" width="230" alt="Persian calendar"> | <img src="docs/log-fa.jpg" width="230" alt="Persian study log"> | <img src="docs/rewards-fa.jpg" width="230" alt="Persian rewards"> |
 
+## Use it
+
+1. Open the link above on your phone or computer. That's it, there is nothing to download.
+2. **Install it like an app (optional):**
+   - **Android / Chrome:** menu ⋮ → *Install app* (or *Add to Home screen*).
+   - **iPhone / Safari:** Share button → *Add to Home Screen*.
+3. Set your challenge (name, number of days, start date) and start logging.
+
+**Your data stays on your device.** Everything is stored in your browser; nothing is uploaded and nobody else can see it. That also means:
+
+- It does **not** sync between devices. Use ⚙️ **Settings → Download backup** and **Restore backup** to move it.
+- Clearing your browser's site data deletes it, so download a backup now and then. The installed (home screen) version is the safest.
+
 ## Features
 
-- **Your own challenge**: custom title, 7 to 365 days, any start date (all editable later in ⚙️ Settings).
+- **Your own challenge**: custom title, 7 to 365 days, any start date (editable later in ⚙️ Settings).
 - **Colour-coded calendar**: each day takes the colour of how long you studied.
 - **Exact minutes**: quick buttons (15 min … 4 h), ±15 min steppers, or type the exact number (Persian digits work too).
 - **Several subjects per day**, each with its own note, shown as a tidy study log.
 - **Points and rewards**: earn points from your study time, add rewards of your own (a game, a movie, a day out) and "buy" them when you have enough points. Undo is available.
 - **No accidental taps**: tapping a day opens a sheet; nothing changes until you press *Save*. Future days are locked.
 - **Backup & restore** (JSON) and **CSV export**.
-- **Installable PWA** that works offline.
 - **FA / EN toggle** with the right layout direction, digits and calendar (Jalali dates in Persian, Gregorian in English).
 
 ### Colours and points
@@ -34,9 +48,27 @@ A mobile-first **study & habit challenge tracker**. Pick a name, a length and a 
 | up to 3 h | pink | 3 |
 | over 3 h | violet | 5 |
 
-Every **7 days in a row** adds **5 bonus points**. The rules live in [`js/stats.js`](js/stats.js) if you want to change them.
+Every **7 days in a row** adds **5 bonus points**.
 
-## Run it locally
+## Get your own copy
+
+Want to change the colours, the rules or the language, or host your own version? Pick one:
+
+| Option | How | Good for |
+|---|---|---|
+| **Use this template** (recommended) | Click the green **Use this template → Create a new repository** button at the top of this page. | A clean copy under your account with any name, public or private. |
+| **Fork** | Click **Fork** at the top right. | Keeping a link to this repository so you can send improvements back. |
+| **Download ZIP** | **Code → Download ZIP**, unzip it, then in your own new repository use **Add file → Upload files** and drag in the *contents* of the folder (`index.html` must end up at the top level; include the hidden `.nojekyll` file if your system shows it). | No git knowledge needed. |
+
+Then turn on GitHub Pages for your copy:
+
+1. **Settings → Pages → Build and deployment → Deploy from a branch.**
+2. Choose branch **`main`** and folder **`/ (root)`**, then **Save**.
+3. After a minute your app is live at `https://<your-username>.github.io/<repository>/`.
+
+All paths are relative, so it works under any repository name.
+
+### Run it on your computer
 
 The app uses ES modules, so open it through a small web server (double-clicking `index.html` will not work):
 
@@ -44,21 +76,14 @@ The app uses ES modules, so open it through a small web server (double-clicking 
 python3 -m http.server 8000      # then open http://localhost:8000
 ```
 
-## Deploy on GitHub Pages
+### Customise it
 
-1. Create a repository and push these files to the `main` branch (the folder contents, with `index.html` at the top level).
-2. **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/ (root)` → Save.**
-3. After a minute it is live at `https://<your-username>.github.io/<repository>/`.
-
-All paths are relative, so it works from any repository name. Open the site on your phone and choose **Add to Home Screen** to install it.
-
-## Your data
-
-Everything is stored in your browser's `localStorage`. Nothing is sent anywhere.
-
-- Data does **not** sync between devices. Use **Settings → Download backup** and **Restore backup** to move it.
-- Clearing site data deletes it. Download a backup now and then.
-- The app asks the browser to keep the data persistent; the installed (home screen) version is the safest.
+| I want to change… | Edit |
+|---|---|
+| colour thresholds, points, streak bonus | [`js/stats.js`](js/stats.js) |
+| texts, or add a language | [`js/i18n.js`](js/i18n.js) |
+| default rewards, limits (min/max days) | [`js/storage.js`](js/storage.js) |
+| colours and look | the `:root` variables in [`css/style.css`](css/style.css) |
 
 ## Project structure
 
