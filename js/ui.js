@@ -67,12 +67,11 @@ export function render() {
 }
 
 function renderSubjectStats(days) {
-  const box = $("subjectStats");
+  const box = $("subjectStats"); // inside a <details>, so it stays collapsed until opened
   box.textContent = "";
   const totals = subjectTotals(days);
+  $("statsBox").hidden = !totals.length;
   if (!totals.length) return;
-  const card = el("div", "card");
-  card.append(el("h2", "", t("subjectStats")));
   const top = totals[0].minutes;
   totals.forEach((s) => {
     const row = el("div", "stat");
@@ -85,9 +84,8 @@ function renderSubjectStats(days) {
     bar.append(fill);
     line.append(name, el("span", "", dur(s.minutes)));
     row.append(line, bar);
-    card.append(row);
+    box.append(row);
   });
-  box.append(card);
 }
 
 function renderCalendar(challenge, days, today) {

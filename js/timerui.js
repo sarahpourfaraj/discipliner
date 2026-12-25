@@ -90,12 +90,13 @@ function start() {
   if (mode === "down") {
     const m = Number(latinDigits($("tMinutes").value).trim() || NaN);
     if (!Number.isInteger(m) || m < 1 || m > 720) {
-      toast(t("timerMinutesError"));
+      $("tError").textContent = t("timerMinutesError");
       $("tMinutes").focus();
       return;
     }
     target = m * 60000;
   }
+  $("tError").textContent = "";
   timer = createTimer({ mode, subject: $("tSubject").value, day: iso(new Date()), target, now: Date.now() });
   persist();
   unlockAudio();
@@ -132,6 +133,7 @@ function stop() {
   persist();
   releaseWake();
   const minutes = minutesOf(timer, now);
+  $("timerDialog").close();
   if (!minutes) {
     toast(t("timerTooShort"));
     clearTimer();
@@ -219,8 +221,8 @@ export function updateTimer() {
   showClock();
 
   // floating reminder on the other pages
-  const calendarOpen = $("p-cal").classList.contains("on");
-  pill.hidden = !timer || calendarOpen;
+  pill.hidden = !timer || $("timerDialog").open;
+  $("timerBtn").classList.toggle("run", !!timer);
   pill.classList.toggle("run", !!timer && isRunning(timer));
   $("pillSubject").textContent = timer ? timer.subject : "";
 }
@@ -251,6 +253,12 @@ function tick() {
   showClock();
 }
 
+function openTimer() {
+  $("tError").textContent = "";
+  $("timerDialog").showModal();
+  updateTimer();
+}
+
 export function initTimer() {
   $("timerCard").querySelectorAll(".tabs button").forEach((b) => {
     b.onclick = () => {
@@ -264,10 +272,10 @@ export function initTimer() {
     renderPresets();
     showClock();
   });
-  $("timerPill").onclick = () => {
-    document.querySelector('nav [data-page="cal"]').click();
-    $("timerCard").scrollIntoView({ block: "start" });
-  };
+  $("timerBtn").onclick = openTimer;
+  $("timerPill").onclick = openTimer;
+  $("timerClose").onclick = () => $("timerDialog").close();
+  $("timerDialog").addEventListener("close", updateTimer);
   document.addEventListener("pointerdown", unlockAudio, { once: true });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) return;

@@ -184,6 +184,7 @@ dialog::backdrop { background: rgba(30, 20, 70, 0.55); }
 
 /* ---------- Toast + confetti ---------- */
 #toast {
+  margin: 0; border: 0; right: auto; bottom: auto; width: auto; height: auto; overflow: visible; /* it is a popover so it stays above open dialogs */
   position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 9; max-width: 92vw;
   background: var(--ink); color: #fff; border-radius: 99px; padding: 8px 18px; font-size: 13px;
   opacity: 0; pointer-events: none; transition: opacity 0.2s;
@@ -232,6 +233,7 @@ dialog::backdrop { background: rgba(30, 20, 70, 0.55); }
 @media (prefers-reduced-motion: reduce) { #timerPill.run .pdot { animation: none; } }
 
 /* ---------- Time per subject ---------- */
+#subjectStats { margin-top: 12px; }
 .stat { margin-top: 12px; }
 .stat:first-of-type { margin-top: 0; }
 .stat .line { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 600; }
@@ -240,3 +242,8 @@ dialog::backdrop { background: rgba(30, 20, 70, 0.55); }
 .stat .bar i { background: linear-gradient(90deg, var(--violet), var(--pink)); }
 .entry .tag { margin-inline-end: 6px; }
 html[lang="fa"] .tDisplay { letter-spacing: 0; font-size: 44px; }
+
+/* ⏱ button in the header: a dot shows that a timer exists */
+.chipBtn { position: relative; }
+.chipBtn.run::after { content: ""; position: absolute; top: 4px; inset-inline-end: 4px; width: 10px; height: 10px; border-radius: 50%; background: #ffd84d; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.15); }
+#timerCard .error { text-align: center; margin: 8px 0 0; }

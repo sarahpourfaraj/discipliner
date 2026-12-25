@@ -8,11 +8,11 @@ Free, no account, no sign-up. **Persian + English**, works offline, installable 
 
 | Setup | Stopwatch & calendar | Log a day |
 |:--:|:--:|:--:|
-| <img src="docs/setup-en.jpg" width="230" alt="Setup screen"> | <img src="docs/timer-en.jpg" width="230" alt="Running stopwatch above the calendar"> | <img src="docs/sheet-en.jpg" width="230" alt="Day sheet with minutes per subject"> |
+| <img src="docs/setup-en.jpg" width="230" alt="Setup screen"> | <img src="docs/timer-en.jpg" width="230" alt="Stopwatch popup opened from the ⏱ button"> | <img src="docs/sheet-en.jpg" width="230" alt="Day sheet with minutes per subject"> |
 
 | Time per subject | Timer (فارسی) | Rewards (فارسی) |
 |:--:|:--:|:--:|
-| <img src="docs/log-en.jpg" width="230" alt="Study log with time per subject"> | <img src="docs/timer-fa.jpg" width="230" alt="Persian stopwatch"> | <img src="docs/rewards-fa.jpg" width="230" alt="Persian rewards"> |
+| <img src="docs/log-en.jpg" width="230" alt="Study log with time per subject"> | <img src="docs/timer-fa.jpg" width="230" alt="Persian stopwatch popup"> | <img src="docs/rewards-fa.jpg" width="230" alt="Persian rewards"> |
 
 ## Use it
 
@@ -31,8 +31,8 @@ Free, no account, no sign-up. **Persian + English**, works offline, installable 
 
 - **Your own challenge**: custom title, 7 to 365 days, any start date (editable later in ⚙️ Settings).
 - **Colour-coded calendar**: each day takes the colour of how long you studied.
-- **Stopwatch and countdown timer**: start it for a subject, pause, resume, and press *Stop & save*. The minutes land in the day sheet and are only saved when you press *Save*. The timer keeps counting if you lock the phone or close the page, and a countdown beeps and vibrates when it ends (while the page is open).
-- **Time per subject**: every subject has its own minutes (±15 steppers or type the exact number, Persian digits work too). The day total is their sum, and the study log shows how much time each subject got over the whole challenge.
+- **Stopwatch and countdown timer** (optional, in a popup behind the ⏱ button next to settings, so it never gets in the way if you prefer typing minutes by hand): start it for a subject, pause, resume, and press *Stop & save*. The minutes land in the day sheet and are only saved when you press *Save*. The timer keeps counting if you lock the phone or close the page, and a countdown beeps and vibrates when it ends (while the page is open).
+- **Time per subject**: every subject has its own minutes (±15 steppers or type the exact number, Persian digits work too). The day total is their sum, and the study log has a collapsible *Time per subject* section with the total for each subject over the whole challenge.
 - **Several subjects per day**, each with its own note, shown as a tidy study log.
 - **Points and rewards**: earn points from your study time, add rewards of your own (a game, a movie, a day out) and "buy" them when you have enough points. Undo is available.
 - **No accidental taps**: tapping a day opens a sheet; nothing changes until you press *Save*. Future days are locked.
@@ -102,7 +102,7 @@ js/
   ui.js                 render(): hero, calendar, log, rewards
   sheet.js              "log a day" bottom sheet (minutes per subject)
   timer.js              stopwatch / countdown model (timestamps, pure functions)
-  timerui.js            timer card, floating pill, sound, wake lock
+  timerui.js            timer popup, floating pill, sound, wake lock
   setup.js, settings.js first-run screen and settings sheet
   forms.js              shared validation for the challenge fields
   feedback.js           toast and confetti

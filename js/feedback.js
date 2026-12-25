@@ -6,9 +6,18 @@ let timer;
 export function toast(text) {
   const box = $("toast");
   box.textContent = text;
+  try {
+    // a popover lives in the top layer, so the toast is visible even above an open dialog
+    if (box.showPopover && !box.matches(":popover-open")) box.showPopover();
+  } catch (_) {}
   box.classList.add("on");
   clearTimeout(timer);
-  timer = setTimeout(() => box.classList.remove("on"), 2200);
+  timer = setTimeout(() => {
+    box.classList.remove("on");
+    try {
+      if (box.hidePopover && box.matches(":popover-open")) box.hidePopover();
+    } catch (_) {}
+  }, 2200);
 }
 
 const COLORS = ["#ffd84d", "#ff9149", "#f4478e", "#6d4aff", "#38c6d9"];
