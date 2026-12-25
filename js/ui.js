@@ -2,8 +2,9 @@
 import { $, addDays, el, iso, latinDigits, num, parse } from "./utils.js";
 import { commit, get } from "./store.js";
 import { applyStatic, dur, fmtDate, getLang, nf, setLang, t, weekStart, weekdays } from "./i18n.js";
-import { isLocked, level, POINTS, STREAK_BONUS, STREAK_EVERY, summarize, todayIndex } from "./stats.js";
+import { isLocked, level, POINTS, STREAK_BONUS, STREAK_EVERY, subjectTotals, summarize, todayIndex } from "./stats.js";
 import { openDay } from "./sheet.js";
+import { updateTimer } from "./timerui.js";
 import { refreshSetup } from "./setup.js";
 import { party } from "./feedback.js";
 
@@ -58,9 +59,35 @@ export function render() {
   $("balance").textContent = nf(sum.balance);
 
   renderCalendar(challenge, days, today);
+  renderSubjectStats(days);
   renderLog(challenge, days);
   renderRewards(state, sum.balance);
   $("todayBtn").disabled = today < 0 || today >= challenge.total;
+  updateTimer();
+}
+
+function renderSubjectStats(days) {
+  const box = $("subjectStats");
+  box.textContent = "";
+  const totals = subjectTotals(days);
+  if (!totals.length) return;
+  const card = el("div", "card");
+  card.append(el("h2", "", t("subjectStats")));
+  const top = totals[0].minutes;
+  totals.forEach((s) => {
+    const row = el("div", "stat");
+    const line = el("div", "line");
+    const name = el("span", "", s.name || t("untitled"));
+    name.dir = "auto";
+    const bar = el("div", "bar");
+    const fill = el("i");
+    fill.style.width = (s.minutes / top) * 100 + "%";
+    bar.append(fill);
+    line.append(name, el("span", "", dur(s.minutes)));
+    row.append(line, bar);
+    card.append(row);
+  });
+  box.append(card);
 }
 
 function renderCalendar(challenge, days, today) {
@@ -94,7 +121,7 @@ function renderLog(challenge, days) {
     badge.dataset.l = level(d.minutes);
     body.append(el("small", "", `${fmtDate(addDays(challenge.start, i))} · ${dur(d.minutes)}`));
     d.items.forEach((e) => {
-      const tag = el("span", "tag", e.subject || t("untitled"));
+      const tag = el("span", "tag", (e.subject || t("untitled")) + (e.minutes ? ` · ${dur(e.minutes)}` : ""));
       tag.dir = "auto";
       body.append(tag);
       if (e.note) {

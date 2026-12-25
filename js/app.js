@@ -4,6 +4,7 @@ import { commit, get, subscribe } from "./store.js";
 import { t } from "./i18n.js";
 import { initRewardForm, render } from "./ui.js";
 import { initSheet, openDay } from "./sheet.js";
+import { initTimer, updateTimer } from "./timerui.js";
 import { initSettings } from "./settings.js";
 import { initSetup } from "./setup.js";
 import { toast } from "./feedback.js";
@@ -23,6 +24,7 @@ function initNavigation() {
       buttons.forEach((x) => x.classList.toggle("on", x === b));
       document.querySelectorAll(".page").forEach((p) => p.classList.toggle("on", p.id === `p-${b.dataset.page}`));
       scrollTo(0, 0);
+      updateTimer();
     };
   });
 }
@@ -47,6 +49,7 @@ initSheet();
 initSettings();
 initSetup();
 initRewardForm();
+initTimer();
 initNavigation();
 initLanguageToggle();
 

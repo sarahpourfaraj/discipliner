@@ -1,6 +1,6 @@
 // Offline support. Strategy: network-first (so a new deploy shows up immediately),
 // falling back to the cached copy when offline. Bump CACHE when you change the file list.
-const CACHE = "discipline-v3.0.0";
+const CACHE = "discipline-v3.1.0";
 const ASSETS = [
   "./",
   "index.html",
@@ -15,6 +15,8 @@ const ASSETS = [
   "js/sheet.js",
   "js/stats.js",
   "js/storage.js",
+  "js/timer.js",
+  "js/timerui.js",
   "js/store.js",
   "js/ui.js",
   "js/utils.js",

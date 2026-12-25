@@ -88,6 +88,25 @@
       </header>
 
       <section class="page on" id="p-cal">
+        <div class="card" id="timerCard">
+          <h2 data-i18n="timerTitle"></h2>
+          <div id="timerSetup">
+            <div class="tabs">
+              <button type="button" data-mode="up" class="on" data-i18n="modeUp"></button>
+              <button type="button" data-mode="down" data-i18n="modeDown"></button>
+            </div>
+            <input id="tSubject" maxlength="60" list="timerSubjects" autocomplete="off" data-i18n-ph="timerSubjectPh" data-i18n-aria="timerSubjectAria">
+            <datalist id="timerSubjects"></datalist>
+            <div id="tDownOpts" hidden>
+              <div class="presets" id="tPresets"></div>
+              <div class="minRow"><input id="tMinutes" inputmode="numeric" autocomplete="off" maxlength="3" value="25" data-i18n-aria="timerMinutesAria"><span data-i18n="minutesWord"></span></div>
+            </div>
+          </div>
+          <div class="tDisplay" id="tDisplay" dir="ltr">00:00:00</div>
+          <p class="tState" id="tState"></p>
+          <div class="tBtns" id="tBtns"></div>
+          <p class="hint" id="tHint" hidden data-i18n="timerInactive"></p>
+        </div>
         <div class="card">
           <h2 data-i18n="calendar"></h2>
           <div class="cal" id="cal"></div>
@@ -101,7 +120,7 @@
         </div>
       </section>
 
-      <section class="page" id="p-log"><div id="log"></div></section>
+      <section class="page" id="p-log"><div id="subjectStats"></div><div id="log"></div></section>
 
       <section class="page" id="p-gift">
         <div class="wallet">
@@ -128,6 +147,8 @@
     </div>
   </main>
 
+  <button type="button" id="timerPill" hidden data-i18n-aria="timerOpen"><span class="pdot"></span><b id="pillTime" dir="ltr"></b><span id="pillSubject"></span></button>
+
   <nav id="nav" hidden>
     <button type="button" data-page="cal" class="on" data-i18n="navCal"></button>
     <button type="button" data-page="log" data-i18n="navLog"></button>
@@ -140,17 +161,7 @@
       <h2 id="sheetTitle"></h2>
       <button type="button" class="soft" id="closeBtn" data-i18n="close"></button>
     </div>
-    <label data-i18n="howLong"></label>
-    <div class="times" id="times"></div>
-    <div class="step">
-      <button type="button" id="minus" data-i18n-aria="minusAria">−</button>
-      <div class="minBox">
-        <input id="minInput" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0" data-i18n-aria="minutesAria">
-        <small data-i18n="minutesWord"></small>
-      </div>
-      <button type="button" id="plus" data-i18n-aria="plusAria">+</button>
-    </div>
-    <div class="durRow"><i class="dotc" id="durDot"></i><span id="durText"></span></div>
+    <div class="totalCard" id="totalCard" data-l="0"><small data-i18n="totalLabel"></small><b id="totalText"></b></div>
     <label data-i18n="whichSubjects"></label>
     <div id="items"></div>
     <datalist id="subjects"></datalist>

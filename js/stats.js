@@ -21,6 +21,34 @@ export const todayIndex = (start, now = new Date()) => dayDiff(start, iso(now));
 /** Future days stay locked until they arrive (unless they already hold data). */
 export const isLocked = (days, i, today) => i > today && !hasData(days[i]);
 
+/** Case-insensitive identity of a subject name ("Math" and " math " are the same subject). */
+export const subjectKey = (s) => String(s).trim().toLocaleLowerCase();
+
+/** Unique, non-empty subject names used so far (first spelling wins). */
+export function knownSubjects(days) {
+  const seen = new Map();
+  for (const d of days) for (const e of d.items) if (e.subject && !seen.has(subjectKey(e.subject))) seen.set(subjectKey(e.subject), e.subject);
+  return [...seen.values()];
+}
+
+/** Minutes per subject over the whole challenge, biggest first. Untitled time has an empty name. */
+export function subjectTotals(days) {
+  const map = new Map();
+  for (const d of days) {
+    const today = new Set();
+    for (const e of d.items) {
+      if (!e.minutes) continue;
+      const key = subjectKey(e.subject);
+      const row = map.get(key) || { key, name: e.subject.trim(), minutes: 0, days: 0 };
+      row.minutes += e.minutes;
+      if (!today.has(key)) row.days++;
+      today.add(key);
+      map.set(key, row);
+    }
+  }
+  return [...map.values()].sort((a, b) => b.minutes - a.minutes || a.name.localeCompare(b.name));
+}
+
 /** Totals, points earned, points spent and the spendable balance. */
 export function summarize(days, claims = []) {
   let run = 0;

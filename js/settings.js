@@ -3,6 +3,7 @@ import { $, download, iso } from "./utils.js";
 import { commit, get, replace } from "./store.js";
 import { exportJSON, fitDays, newState, parseBackup, toCSV } from "./storage.js";
 import { hasData } from "./stats.js";
+import { clearTimer } from "./timerui.js";
 import { digits, nf, t } from "./i18n.js";
 import { readChallenge, updateTitlePlaceholder } from "./forms.js";
 
@@ -51,6 +52,7 @@ export function initSettings() {
     if (!confirm(t("restoreConfirm"))) return;
     restored.lang = get().lang; // keep the language the person is using right now
     replace(restored);
+    clearTimer();
     $("settings").close();
     commit("restored");
   };
@@ -58,6 +60,7 @@ export function initSettings() {
   $("resetBtn").onclick = () => {
     if (!confirm(t("newConfirm"))) return;
     replace(newState(get().lang));
+    clearTimer();
     $("settings").close();
     commit("reset");
   };

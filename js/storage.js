@@ -46,13 +46,35 @@ export const fitDays = (days, n) => Array.from({ length: n }, (_, i) => days[i] 
 
 // ---------- cleaning ----------
 
-const cleanItems = (x) =>
-  (Array.isArray(x && x.items) ? x.items : [x || {}]) // old saves had one subject + note per day
-    .map((e) => ({ subject: str(e && e.subject, 60).trim(), note: str(e && e.note, 1000).trim() }))
-    .filter((e) => e.subject || e.note)
+const rawItems = (x) => (Array.isArray(x && x.items) ? x.items : [x || {}]); // oldest saves: one subject + note per day
+
+/**
+ * A day is { minutes, items: [{ subject, note, minutes }] } and minutes is always the sum of the items.
+ * Older saves only had a day total: that total is moved onto the single subject, or onto an
+ * untitled row, so no recorded time is ever lost.
+ */
+function cleanDay(x) {
+  const raw = rawItems(x);
+  const perSubject = raw.some((e) => e && e.minutes != null); // saved by a version that knows per-subject time
+  let items = raw
+    .map((e) => ({
+      subject: str(e && e.subject, 60).trim(),
+      note: str(e && e.note, 1000).trim(),
+      minutes: perSubject ? num(e && e.minutes, 1440) : 0,
+    }))
+    .filter((e) => e.subject || e.note || e.minutes)
     .slice(0, MAX_SUBJECTS);
 
-const cleanDay = (x) => ({ minutes: num(x && x.minutes, 1440), items: cleanItems(x) });
+  if (!perSubject) {
+    const total = num(x && x.minutes, 1440);
+    if (total > 0) {
+      if (items.length === 1) items[0].minutes = total;
+      else if (items.length < MAX_SUBJECTS) items = [...items, { subject: "", note: "", minutes: total }];
+      else items[0].minutes = total;
+    }
+  }
+  return { minutes: Math.min(1440, items.reduce((s, e) => s + e.minutes, 0)), items };
+}
 
 function cleanReward(r) {
   const key = REWARD_KEYS.includes(r && r.key) ? r.key : "";
@@ -162,6 +184,7 @@ export function toCSV(state, header) {
         iso(addDays(start, i)),
         d.minutes,
         cell(d.items.map((e) => e.subject).join(" | ")),
+        cell(d.items.map((e) => e.minutes).join(" | ")),
         cell(d.items.map((e) => e.note).join(" | ")),
       ].join(",")
   );
