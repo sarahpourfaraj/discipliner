@@ -2,7 +2,7 @@
 
 A mobile-first **study & habit challenge tracker**. Pick a name, a length and a start date, log how long you studied each day, watch the calendar fill with colour, earn points and spend them on rewards you choose yourself.
 
-### 👉 [Open the live app](https://YOUR-USERNAME.github.io/REPO-NAME/)
+### 👉 [Open the live app](https://sarahpourfaraj.github.io/discipliner/)
 
 Free, no account, no sign-up. **Persian + English**, works offline, installable on your phone.
 
@@ -124,8 +124,8 @@ npm test        # Node 20+, no dependencies
 
 ## Ideas for later
 
-- Optional cloud sync (for example Firebase) so progress follows you between devices.
-- Reminder notifications (needs a server for push) and Pomodoro cycles.
+- Optional cloud sync so progress follows you between devices.
+- Reminder notifications and Pomodoro cycles.
 - Several challenges at once and a history of finished challenges.
 - Custom colour thresholds / daily goal.
 
