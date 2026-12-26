@@ -312,6 +312,12 @@ export function dur(minutes) {
     : `${nf(h)} ${t("hour")} ${nf(rest)} ${t("min")}`;
 }
 
+/** Compact clock style duration: 74 -> "1:14" / "۱:۱۴" (hours:minutes). */
+export function hm(minutes) {
+  const m = Math.max(0, Math.round(minutes));
+  return `${nf(Math.floor(m / 60))}:${nf(m % 60).padStart(2, nf(0))}`;
+}
+
 /** Apply translations to static markup: data-i18n, data-i18n-ph, data-i18n-aria. */
 export function applyStatic(root = document) {
   const params = { min: nf(7), max: nf(365) };

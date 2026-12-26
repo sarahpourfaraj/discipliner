@@ -1,7 +1,7 @@
 // Rendering. render() redraws everything from the state; it is cheap enough to call after every change.
 import { $, addDays, el, iso, latinDigits, num, parse } from "./utils.js";
 import { commit, get } from "./store.js";
-import { applyStatic, dur, fmtDate, getLang, nf, setLang, t, weekStart, weekdays } from "./i18n.js";
+import { applyStatic, dur, fmtDate, getLang, hm, nf, setLang, t, weekStart, weekdays } from "./i18n.js";
 import { isLocked, level, POINTS, STREAK_BONUS, STREAK_EVERY, subjectTotals, summarize, todayIndex } from "./stats.js";
 import { openDay } from "./sheet.js";
 import { updateTimer } from "./timerui.js";
@@ -119,9 +119,18 @@ function renderLog(challenge, days) {
     badge.dataset.l = level(d.minutes);
     body.append(el("small", "", `${fmtDate(addDays(challenge.start, i))} · ${dur(d.minutes)}`));
     d.items.forEach((e) => {
-      const tag = el("span", "tag", (e.subject || t("untitled")) + (e.minutes ? ` · ${dur(e.minutes)}` : ""));
+      const row = el("div", "subjRow");
+      const tag = el("span", "tag", e.subject || t("untitled"));
       tag.dir = "auto";
-      body.append(tag);
+      row.append(tag);
+      if (e.minutes) {
+        // separate little bubble, coloured like the calendar levels
+        const time = el("span", "tbubble", hm(e.minutes));
+        time.dataset.l = level(e.minutes);
+        time.setAttribute("aria-label", dur(e.minutes));
+        row.append(time);
+      }
+      body.append(row);
       if (e.note) {
         const note = el("p", "note", e.note);
         note.dir = "auto";
